@@ -42,7 +42,7 @@ export function ComponentPreviewTabs({
         <div
           data-align={align}
           className={cn(
-            "flex h-112.5 w-full justify-center overflow-y-auto p-10 data-[align=start]:items-start data-[align=end]:items-end data-[align=center]:items-center max-sm:px-6"
+            "flex min-h-112.5 w-full justify-center overflow-y-auto p-10 data-[align=start]:items-start data-[align=end]:items-end data-[align=center]:items-center max-sm:px-6"
           )}
         >
           {component}
