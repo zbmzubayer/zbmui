@@ -35,7 +35,7 @@ export function CopyCommand({ command, className }: { command: string; className
       onClick={copy}
       aria-label={copied ? "Copied" : "Copy install command"}
       className={cn(
-        "flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+        "flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
         copied && "text-success",
         className
       )}
