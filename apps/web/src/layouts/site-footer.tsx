@@ -1,10 +1,11 @@
 import Link from "next/link";
 
 import { SiteLogo } from "@/layouts/site-logo";
+import { cn } from "@/lib/cn";
 
-export function SiteFooter() {
+export function SiteFooter({ className, ...props }: React.ComponentProps<"footer">) {
   return (
-    <footer className="flex items-end justify-between">
+    <footer className={cn("flex items-end justify-between", className)} {...props}>
       <div>
         <SiteLogo />
         <p className="text-muted-foreground text-sm">

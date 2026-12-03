@@ -36,8 +36,8 @@ export default function Home() {
       <CliSteps />
       <StatsBand />
       <Cta />
-      <div className="container mx-auto border-t px-4 py-10 sm:px-6">
-        <SiteFooter />
+      <div className="border-t">
+        <SiteFooter className="container px-4 py-10 sm:px-6" />
       </div>
     </main>
   );
