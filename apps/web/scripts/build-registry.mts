@@ -99,7 +99,7 @@ async function readSourceFile(file: ScannedFile) {
   return (await readFile(file.absolutePath, "utf8")).trim();
 }
 
-async function scanDir(dir: string, extension: string): Promise<ScannedFile[]> {
+async function scanDir(dir: string, extension = ""): Promise<ScannedFile[]> {
   const entries = await readdir(dir, { withFileTypes: true });
   return entries
     .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
@@ -109,6 +109,19 @@ async function scanDir(dir: string, extension: string): Promise<ScannedFile[]> {
       registryPath: path.relative(registryDir, path.join(dir, entry.name)),
     }))
     .sort((a, b) => a.registryPath.localeCompare(b.registryPath));
+}
+
+/** ui/<name>/ holds multi-file ui items; every file inside is one file of the item. */
+async function scanUiDirs(dir: string) {
+  const items: { name: string; files: ScannedFile[] }[] = [];
+  const entries = (await readdir(dir, { withFileTypes: true })).filter((e) => e.isDirectory());
+  for (const entry of entries) {
+    const files = await scanDir(path.join(dir, entry.name));
+    if (files.length > 0) {
+      items.push({ name: entry.name, files });
+    }
+  }
+  return items.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /** components/<category>/ holds single-file items and directories (blocks). */
@@ -153,7 +166,8 @@ function defaultTarget(registryPath: string, type: RegistryItem["type"]) {
   const fileName = registryPath.split("/").pop() ?? registryPath;
   switch (type) {
     case "registry:ui":
-      return `components/ui/${fileName}`;
+      // ui/<name>/<file>.tsx keeps its folder: components/ui/<name>/<file>.tsx
+      return `components/ui/${registryPath.replace(/^ui\//, "")}`;
     case "registry:hook":
       return `hooks/${fileName}`;
     case "registry:lib":
@@ -337,6 +351,7 @@ async function main() {
 
   // --- Scan sources -------------------------------------------------------
   const uiFiles = await scanDir(path.join(registryDir, "ui"), ".tsx");
+  const uiDirs = await scanUiDirs(path.join(registryDir, "ui"));
   const hookFiles = await scanDir(path.join(registryDir, "hooks"), ".ts");
   const { singles: demoFiles, blocks } = await scanComponentDir(
     path.join(registryDir, "components")
@@ -354,16 +369,19 @@ async function main() {
       .filter((i) => i.type === "registry:ui" || i.type === "registry:hook")
       .map((i) => i.name)
   );
-  for (const file of [...uiFiles, ...hookFiles]) {
-    const name = path.basename(file.registryPath).replace(/\.tsx?$/, "");
+  const diskNames = [
+    ...[...uiFiles, ...hookFiles].map((file) =>
+      path.basename(file.registryPath).replace(/\.tsx?$/, "")
+    ),
+    ...uiDirs.map((dir) => dir.name),
+  ];
+  for (const name of diskNames) {
     if (!declared.has(name)) {
       fail(`"${name}" exists on disk but is missing from registry.json.`);
     }
   }
   for (const name of declared) {
-    const hasFile = [...uiFiles, ...hookFiles].some(
-      (file) => path.basename(file.registryPath).replace(/\.tsx?$/, "") === name
-    );
+    const hasFile = diskNames.includes(name);
     if (!hasFile) {
       fail(`registry.json declares "${name}" but no matching file exists on disk.`);
     }
@@ -386,6 +404,31 @@ async function main() {
     });
     publishedItems.push(item);
     indexEntries.push(toIndexEntry(item, `@/registry/default/ui/${name}.tsx`, [file.webPath]));
+  }
+
+  for (const dir of uiDirs) {
+    if (uiFiles.some((file) => path.basename(file.registryPath, ".tsx") === dir.name)) {
+      fail(`ui item "${dir.name}" exists both as ui/${dir.name}.tsx and ui/${dir.name}/.`);
+    }
+    const meta = sourceByName.get(dir.name) as SourceItem | undefined;
+    const item = await buildItem({
+      name: dir.name,
+      type: "registry:ui",
+      description: meta?.description,
+      categories: meta?.categories,
+      files: dir.files,
+      versions,
+    });
+    publishedItems.push(item);
+    const mainFile = dir.files.find((file) => file.registryPath.endsWith(`/${dir.name}.tsx`));
+    const importPath = (mainFile ?? dir.files[0])?.registryPath.replace(/\.tsx$/, "");
+    indexEntries.push(
+      toIndexEntry(
+        item,
+        `@/registry/default/${importPath}`,
+        dir.files.map((file) => file.webPath)
+      )
+    );
   }
 
   for (const file of hookFiles) {
