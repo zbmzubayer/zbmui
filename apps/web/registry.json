@@ -1260,6 +1260,13 @@
       "name": "c-tooltip-4",
       "type": "registry:component",
       "description": "Tooltip with content switching across button triggers."
+    },
+    {
+      "name": "b-data-table-1",
+      "type": "registry:block",
+      "title": "Task table",
+      "description": "A data table with faceted filters, column visibility, sortable headers, row selection, and pagination.",
+      "categories": ["data-table"]
     }
   ]
 }

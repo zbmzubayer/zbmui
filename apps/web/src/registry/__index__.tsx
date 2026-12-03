@@ -6150,4 +6150,48 @@ export const Index: Record<string, any> = {
     categories: ["sidebar"],
     meta: undefined,
   },
+  "b-data-table-1": {
+    name: "b-data-table-1",
+    title: "Task table",
+    description:
+      "A data table with faceted filters, column visibility, sortable headers, row selection, and pagination.",
+    type: "registry:block",
+    registryDependencies: [
+      "@zbmui/badge",
+      "@zbmui/checkbox",
+      "@zbmui/data-table",
+      "@zbmui/use-data-table",
+    ],
+    files: [
+      {
+        path: "src/registry/default/blocks/data-table/b-data-table-1/b-data-table-1.tsx",
+        type: "registry:block",
+        target: "",
+      },
+      {
+        path: "src/registry/default/blocks/data-table/b-data-table-1/columns.tsx",
+        type: "registry:block",
+        target: "",
+      },
+      {
+        path: "src/registry/default/blocks/data-table/b-data-table-1/data.ts",
+        type: "registry:block",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import(
+        "@/registry/default/blocks/data-table/b-data-table-1/b-data-table-1"
+      );
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["data-table"],
+    meta: undefined,
+  },
 };
