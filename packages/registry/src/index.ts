@@ -179,6 +179,10 @@ export const registrySourceSchema = z
           .string()
           .optional()
           .describe("Shown by `@zbmui/cli list`; recorded in emitted JSON."),
+        title: z
+          .string()
+          .optional()
+          .describe("Human-readable heading used by the docs app, e.g. for blocks."),
         categories: z
           .array(z.string())
           .optional()

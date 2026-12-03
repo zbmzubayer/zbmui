@@ -162,9 +162,34 @@ async function scanComponentDir(dir: string) {
   return { singles, blocks };
 }
 
+/** blocks/<category>/<name>/ holds multi-file blocks (.ts and .tsx files). */
+async function scanBlockDirs(dir: string) {
+  const items: { name: string; category: string; files: ScannedFile[] }[] = [];
+  const categories = (await readdir(dir, { withFileTypes: true }).catch(() => [])).filter((e) =>
+    e.isDirectory()
+  );
+  for (const category of categories) {
+    const categoryDir = path.join(dir, category.name);
+    const entries = (await readdir(categoryDir, { withFileTypes: true })).filter((e) =>
+      e.isDirectory()
+    );
+    for (const entry of entries) {
+      const entryDir = path.join(categoryDir, entry.name);
+      const files = (await scanDir(entryDir)).filter((file) => /\.tsx?$/.test(file.registryPath));
+      if (files.length > 0) {
+        items.push({ name: entry.name, category: category.name, files });
+      }
+    }
+  }
+  return items.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 function defaultTarget(registryPath: string, type: RegistryItem["type"]) {
   const fileName = registryPath.split("/").pop() ?? registryPath;
   switch (type) {
+    case "registry:block":
+      // blocks/<category>/<name>/<file> installs to components/<name>/<file>
+      return `components/${registryPath.split("/").slice(2).join("/")}`;
     case "registry:ui":
       // ui/<name>/<file>.tsx keeps its folder: components/ui/<name>/<file>.tsx
       return `components/ui/${registryPath.replace(/^ui\//, "")}`;
@@ -187,7 +212,7 @@ function buildDependencyInfo(
 
   for (const content of contents) {
     for (const specifier of findImportSpecifiers(content)) {
-      if (specifier.startsWith(".")) {
+      if (specifier.startsWith(".") || specifier.startsWith("@/registry/default/blocks/")) {
         continue;
       }
 
@@ -263,7 +288,7 @@ async function buildItem(options: {
       path: file.registryPath,
       type,
       target: defaultTarget(file.registryPath, type),
-      content: fixImport(contents[index] ?? ""),
+      content: fixBlockImports(fixImport(contents[index] ?? ""), type),
     })),
     ...(categories ? { categories } : {}),
   };
@@ -275,9 +300,23 @@ async function buildItem(options: {
   return item;
 }
 
-function toIndexEntry(item: RegistryItem, importSpecifier: string, webPaths: string[]) {
+/** Block-internal imports become relative so the block works wherever it is installed. */
+function fixBlockImports(content: string, type: RegistryItem["type"]) {
+  if (type !== "registry:block") {
+    return content;
+  }
+  return content.replace(/@\/registry\/default\/blocks\/[\w-]+\/[\w-]+\/([\w-]+)/g, "./$1");
+}
+
+function toIndexEntry(
+  item: RegistryItem,
+  importSpecifier: string,
+  webPaths: string[],
+  title?: string
+) {
   return {
     name: item.name,
+    title,
     description: item.description ?? "",
     type: item.type,
     registryDependencies: item.registryDependencies,
@@ -304,6 +343,9 @@ function renderIndexFile(entries: ReturnType<typeof toIndexEntry>[]) {
   for (const entry of entries) {
     lines.push(`  ${JSON.stringify(entry.name)}: {`);
     lines.push(`    name: ${JSON.stringify(entry.name)},`);
+    if (entry.title) {
+      lines.push(`    title: ${JSON.stringify(entry.title)},`);
+    }
     lines.push(`    description: ${JSON.stringify(entry.description)},`);
     lines.push(`    type: ${JSON.stringify(entry.type)},`);
     lines.push(
@@ -359,6 +401,7 @@ async function main() {
   const { singles: formFiles, blocks: formBlocks } = await scanComponentDir(
     path.join(registryDir, "forms")
   );
+  const blockDirs = await scanBlockDirs(path.join(registryDir, "blocks"));
   demoFiles.push(...formFiles);
   blocks.push(...formBlocks);
   demoFiles.sort((a, b) => a.registryPath.localeCompare(b.registryPath));
@@ -369,6 +412,20 @@ async function main() {
       .filter((i) => i.type === "registry:ui" || i.type === "registry:hook")
       .map((i) => i.name)
   );
+  const declaredBlocks = new Set(
+    source.items.filter((i) => i.type === "registry:block").map((i) => i.name)
+  );
+  for (const block of blockDirs) {
+    if (!declaredBlocks.has(block.name)) {
+      fail(`block "${block.name}" exists on disk but is missing from registry.json.`);
+    }
+  }
+  for (const name of declaredBlocks) {
+    if (!blockDirs.some((block) => block.name === name)) {
+      fail(`registry.json declares block "${name}" but no matching directory exists on disk.`);
+    }
+  }
+
   const diskNames = [
     ...[...uiFiles, ...hookFiles].map((file) =>
       path.basename(file.registryPath).replace(/\.tsx?$/, "")
@@ -510,6 +567,32 @@ async function main() {
           item,
           `@/registry/default/${importPath}`,
           block.files.map((f) => f.webPath)
+        )
+      );
+    }
+  }
+
+  for (const block of blockDirs) {
+    const meta = sourceByName.get(block.name) as SourceItem | undefined;
+    const item = await buildItem({
+      name: block.name,
+      type: "registry:block",
+      description: meta?.description,
+      categories: [block.category],
+      files: block.files,
+      versions,
+    });
+    publishedItems.push(item);
+    const mainFile =
+      block.files.find((file) => file.registryPath.endsWith(`/${block.name}.tsx`)) ??
+      block.files[0];
+    if (mainFile) {
+      indexEntries.push(
+        toIndexEntry(
+          item,
+          `@/registry/default/${mainFile.registryPath.replace(/\.tsx?$/, "")}`,
+          block.files.map((file) => file.webPath),
+          meta?.title
         )
       );
     }
