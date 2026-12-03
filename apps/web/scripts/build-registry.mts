@@ -288,7 +288,7 @@ async function buildItem(options: {
       path: file.registryPath,
       type,
       target: defaultTarget(file.registryPath, type),
-      content: fixBlockImports(fixImport(contents[index] ?? ""), type),
+      content: fixImport(contents[index] ?? ""),
     })),
     ...(categories ? { categories } : {}),
   };
@@ -298,14 +298,6 @@ async function buildItem(options: {
     fail(`Item "${name}" failed schema validation: ${result.error.message}`);
   }
   return item;
-}
-
-/** Block-internal imports become relative so the block works wherever it is installed. */
-function fixBlockImports(content: string, type: RegistryItem["type"]) {
-  if (type !== "registry:block") {
-    return content;
-  }
-  return content.replace(/@\/registry\/default\/blocks\/[\w-]+\/[\w-]+\/([\w-]+)/g, "./$1");
 }
 
 function toIndexEntry(

@@ -14,8 +14,14 @@
  *   @/registry/default/hooks/use-x    -> @/hooks/use-x
  *   @/registry/default/components/x   -> @/components/x
  *   @/lib/cn                          -> @/lib/cn (unchanged placeholder)
+ *   @/registry/default/blocks/<category>/<block>/x -> @/components/<block>/x
  */
 export function fixImport(content: string): string {
+  content = content.replace(
+    /@\/registry\/default\/blocks\/[\w-]+\/([\w-]+)\/([\w-]+)/g,
+    (_match, block: string, file: string) => `@/components/${block}/${file}`
+  );
+
   const regex = /@\/(.+?)\/((?:.*?\/)?(?:components|ui|hooks|lib))\/([\w-]+)/g;
 
   const replacement = (match: string, _path: string, type: string, component: string) => {
