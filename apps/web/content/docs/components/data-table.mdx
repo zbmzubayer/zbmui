@@ -1,0 +1,448 @@
+---
+title: Data Table
+description: A composable table built on TanStack Table with sorting, filtering, pagination, row selection, and column visibility.
+---
+
+<ComponentPreview name="c-data-table-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx @zbmui/cli@latest add data-table
+```
+
+</TabsPanel>
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @tanstack/react-table @tabler/icons-react class-variance-authority
+```
+
+`@tanstack/react-table` is required. `@tabler/icons-react` and `class-variance-authority` are only used by the optional parts below.
+
+<Step>Add the `input`, `select`, and `table` components to your project.</Step>
+
+<Step>Copy and paste the following required files into your project.</Step>
+
+<ComponentSource
+  src="src/registry/default/hooks/use-data-table.ts"
+  title="hooks/use-data-table.ts"
+/>
+
+<ComponentSource
+  src="src/registry/default/ui/data-table/data-table.tsx"
+  title="components/ui/data-table/data-table.tsx"
+/>
+
+<ComponentSource
+  src="src/registry/default/ui/data-table/data-table-provider.tsx"
+  title="components/ui/data-table/data-table-provider.tsx"
+/>
+
+<ComponentSource
+  src="src/registry/default/ui/data-table/data-table-filter-field.tsx"
+  title="components/ui/data-table/data-table-filter-field.tsx"
+/>
+
+<Step>
+  The remaining parts are optional. Only add the ones you use in your project, along with the
+  components they need.
+</Step>
+
+**Sort button** requires the `button` and `tooltip` components.
+
+<ComponentSource
+  src="src/registry/default/ui/data-table/data-table-sort-button.tsx"
+  title="components/ui/data-table/data-table-sort-button.tsx"
+/>
+
+**Faceted filter** requires the `badge`, `button`, `command`, `popover`, and `separator` components.
+
+<ComponentSource
+  src="src/registry/default/ui/data-table/data-table-faceted-filter.tsx"
+  title="components/ui/data-table/data-table-faceted-filter.tsx"
+/>
+
+**Filter reset** requires the `button` component.
+
+<ComponentSource
+  src="src/registry/default/ui/data-table/data-table-filter-reset.tsx"
+  title="components/ui/data-table/data-table-filter-reset.tsx"
+/>
+
+**View menu** requires the `button` and `menu` components.
+
+<ComponentSource
+  src="src/registry/default/ui/data-table/data-table-view-menu.tsx"
+  title="components/ui/data-table/data-table-view-menu.tsx"
+/>
+
+**Pagination** requires the `pagination` and `select` components.
+
+<ComponentSource
+  src="src/registry/default/ui/data-table/data-table-pagination.tsx"
+  title="components/ui/data-table/data-table-pagination.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+The data table is split into small parts that all read from one table instance. Wrap them in `DataTableProvider`, then add only the parts you need.
+
+```tsx
+import { DataTable } from "@/components/ui/data-table/data-table";
+import { DataTableFacetedFilter } from "@/components/ui/data-table/data-table-faceted-filter";
+import { DataTableFilterReset } from "@/components/ui/data-table/data-table-filter-reset";
+import { DataTablePagination } from "@/components/ui/data-table/data-table-pagination";
+import { DataTableProvider } from "@/components/ui/data-table/data-table-provider";
+import { DataTableViewMenu } from "@/components/ui/data-table/data-table-view-menu";
+```
+
+```tsx
+<DataTableProvider columns={columns} data={data}>
+  <div className="flex items-center gap-2">
+    <DataTableFacetedFilter columnId="status" title="Status" options={statusOptions} />
+    <DataTableFilterReset />
+    <DataTableViewMenu className="ml-auto" />
+  </div>
+  <DataTable variant="card" />
+  <DataTablePagination />
+</DataTableProvider>
+```
+
+### Defining columns
+
+Columns use the standard TanStack Table `ColumnDef`, typed with `DataTableFeatures` so the filtering, sorting, pagination, and selection features are available. Define them outside the component, or memoize them, so they keep a stable reference.
+
+```tsx
+import type { ColumnDef } from "@tanstack/react-table";
+
+import type { DataTableFeatures } from "@/hooks/use-data-table";
+import { DataTableSortButton } from "@/components/ui/data-table/data-table-sort-button";
+
+type Task = {
+  id: string;
+  title: string;
+  status: "Todo" | "In Progress" | "Done";
+};
+
+const columns: ColumnDef<DataTableFeatures, Task>[] = [
+  {
+    accessorKey: "title",
+    header: () => <DataTableSortButton>Title</DataTableSortButton>,
+  },
+  {
+    accessorKey: "status",
+    header: "Status",
+    filterFn: "arrHas",
+  },
+];
+```
+
+Pass `getRowId` to `DataTableProvider` when your rows have a unique ID. Without it, TanStack Table falls back to row indexes, which can cause selection to stick to the wrong row after sorting or filtering.
+
+## Examples
+
+### Sorting
+
+Render `DataTableSortButton` inside a column's `header` to make it sortable. It shows the current direction and a tooltip with the next one. Set `enableSorting: false` on a column to turn sorting off, and use `sortFn` for custom ordering, such as sorting priorities by severity instead of alphabetically.
+
+```tsx
+{
+  accessorKey: "priority",
+  header: () => <DataTableSortButton>Priority</DataTableSortButton>,
+  sortFn: (a, b) =>
+    priorities.indexOf(a.getValue("priority")) - priorities.indexOf(b.getValue("priority")),
+}
+```
+
+### Faceted filters
+
+`DataTableFacetedFilter` renders a searchable, multi-select popover for a column, with a count next to each option. It stores an array, so give the column `filterFn: "arrHas"`, or `"arrIncludesSome"` when the cell value is itself an array such as tags. Add `DataTableFilterReset` to show a reset button while any filter is active.
+
+```tsx
+<DataTableFacetedFilter
+  columnId="status"
+  title="Status"
+  icon={<IconFilter2 />}
+  options={[
+    { label: "Todo", value: "Todo" },
+    { label: "Done", value: "Done", icon: <IconCheck /> },
+  ]}
+/>
+```
+
+For array cells, set `getUniqueValues` on the column so each item is counted separately.
+
+```tsx
+{
+  accessorKey: "tags",
+  getUniqueValues: (task) => task.tags,
+  filterFn: "arrIncludesSome",
+}
+```
+
+### Header filters
+
+Set `meta.filterVariant` on a column to render a filter control under its header. `DataTable` renders it automatically.
+
+| Variant        | Control                          | Recommended `filterFn` |
+| -------------- | -------------------------------- | ---------------------- |
+| `text`         | Debounced text search            | `includesString`       |
+| `range`        | Debounced min and max inputs     | `inNumberRange`        |
+| `select`       | Single select of unique values   | `equalsString`         |
+| `multi-select` | Multiple select of unique values | `arrHas`               |
+
+```tsx
+{
+  accessorKey: "estimatedHour",
+  filterFn: "inNumberRange",
+  meta: { filterVariant: "range" },
+},
+{
+  accessorKey: "status",
+  filterFn: "arrHas",
+  meta: {
+    filterVariant: "multi-select",
+    filterOptions: [
+      { label: "Todo", value: "Todo" },
+      { label: "Done", value: "Done" },
+    ],
+  },
+}
+```
+
+When `filterOptions` is omitted, the `select` and `multi-select` options are built from the column's values in the unfiltered data. You can also render `DataTableFilterField` yourself with a `column` prop, for example outside the table header.
+
+### Column visibility
+
+`DataTableViewMenu` adds a menu to toggle columns. Set `enableHiding: false` on a column to keep it always visible, and use `initialState` to hide columns by default.
+
+```tsx
+<DataTableProvider
+  columns={columns}
+  data={data}
+  initialState={{ columnVisibility: { createdAt: false } }}
+>
+```
+
+### Row selection
+
+Add a column with checkboxes that call the row and table selection methods. `DataTablePagination` shows how many rows are selected.
+
+```tsx
+{
+  id: "select",
+  header: ({ table }) => (
+    <Checkbox
+      aria-label="Select all"
+      checked={table.getIsAllPageRowsSelected()}
+      indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
+      onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+    />
+  ),
+  cell: ({ row }) => (
+    <Checkbox
+      aria-label="Select row"
+      checked={row.getIsSelected()}
+      onCheckedChange={(value) => row.toggleSelected(!!value)}
+    />
+  ),
+  enableHiding: false,
+}
+```
+
+### Alignment and footers
+
+Set `meta.align` to `"left"`, `"center"`, or `"right"` to align a column's header, body, and footer cells. Define a `footer` on a column to render a footer row. A footer cell spans up to the next visible column that has its own footer, and `meta.footerColSpan` overrides this. Alternatively, pass a `footer` prop to `DataTable` to render your own rows.
+
+```tsx
+<DataTable
+  footer={
+    <TableRow>
+      <TableCell colSpan={3}>Total</TableCell>
+    </TableRow>
+  }
+/>
+```
+
+### Card variant
+
+`DataTable` accepts every `Table` prop, including `variant="card"`. Wrap it in a bordered container to get the card style shown in the preview above.
+
+## API Reference
+
+### DataTableProvider
+
+<ApiReferenceAccordion
+  type={{
+    columns: {
+      description: "Column definitions, typed as `ColumnDef<DataTableFeatures, TData>[]`.",
+      type: "ReadonlyArray<ColumnDef<DataTableFeatures, TData>>",
+    },
+    data: {
+      description: "The rows to render.",
+      type: "ReadonlyArray<TData>",
+    },
+    getRowId: {
+      description:
+        "Returns a stable, unique ID for a row. Recommended whenever rows can be sorted, filtered, paginated, or selected.",
+      type: "(row: TData) => string",
+    },
+    initialState: {
+      description:
+        "Initial table state, applied once on mount. Use it for default sorting, page size, or hidden columns.",
+      type: "TableState",
+    },
+  }}
+/>
+
+### DataTable
+
+<ApiReferenceAccordion
+  type={{
+    emptyMessage: {
+      description: "Content shown when there are no rows.",
+      type: "React.ReactNode",
+      default: `'No results.'`,
+    },
+    footer: {
+      description:
+        "Custom footer rows rendered inside `TableFooter`. When set, column footers are ignored.",
+      type: "React.ReactNode",
+    },
+  }}
+/>
+
+The remaining props, such as `variant`, are forwarded to [Table](/docs/components/table).
+
+### DataTableFacetedFilter
+
+<ApiReferenceAccordion
+  type={{
+    columnId: {
+      description: "The ID of the column to filter.",
+      type: "string",
+    },
+    title: {
+      description: "The label shown on the trigger and in the search placeholder.",
+      type: "React.ReactNode",
+    },
+    icon: {
+      description: "An icon shown before the title.",
+      type: "React.ReactNode",
+    },
+    options: {
+      description:
+        "The options to choose from. Each option can have an `icon`, which gets a default size and muted color.",
+      type: "{ label: React.ReactNode; value: string | number; icon?: React.ReactNode }[]",
+    },
+  }}
+/>
+
+### DataTableFilterField
+
+<ApiReferenceAccordion
+  type={{
+    column: {
+      description: "The column to filter, for example `header.column`.",
+      type: "Column<DataTableFeatures, TData>",
+    },
+    variant: {
+      description: "Overrides `meta.filterVariant` on the column.",
+      type: `'text' | 'range' | 'select' | 'multi-select'`,
+      default: `'text'`,
+    },
+    debounce: {
+      description: "Delay in milliseconds for the text and range inputs.",
+      type: "number",
+      default: "500",
+    },
+    options: {
+      description:
+        "Fixed options for the select variants. Derived from the unfiltered data when omitted.",
+      type: "{ label: React.ReactNode; value: string | number }[]",
+    },
+    allLabel: {
+      description: "Label for the select's empty option.",
+      type: "string",
+      default: `'All'`,
+    },
+  }}
+/>
+
+### DataTableSortButton
+
+Renders its children as a sort toggle for the current column, and as plain children when the column cannot be sorted. It must be used inside a column `header`. It accepts `variant` and `size` from [Button](/docs/components/button), and defaults to `variant="ghost"`.
+
+### DataTableViewMenu
+
+A menu for toggling column visibility, with a "Toggle All" item and one checkbox per column that can be hidden. It accepts `variant` and `size` from [Button](/docs/components/button), and defaults to `variant="outline"`. Pass `children` to replace the default label. The remaining props are forwarded to the [Menu](/docs/components/menu) trigger.
+
+<ApiReferenceAccordion
+  type={{
+    popupProps: {
+      description:
+        "Props for the menu popup, for example `positionerProps` to change its alignment. The popup is aligned to the end by default.",
+      type: "React.ComponentProps<typeof MenuPopup>",
+    },
+  }}
+/>
+
+### DataTableFilterReset
+
+Renders a reset button only while at least one column filter is active. It accepts [Button](/docs/components/button) props except `onClick`.
+
+### DataTablePagination
+
+Shows the selected row count, a page size select, the current page, and first, previous, next, and last buttons. It accepts `div` props.
+
+### Column meta
+
+These options are available on `meta` for every column.
+
+<ApiReferenceAccordion
+  type={{
+    align: {
+      description:
+        "Horizontal alignment of the column's header, body, and footer cells. Uses logical start and end, so it flips in RTL layouts.",
+      type: `'left' | 'center' | 'right'`,
+      default: `'left'`,
+    },
+    footerColSpan: {
+      description:
+        "Overrides how many visible columns the footer cell spans. It is clamped to the remaining columns and never covers another footer cell.",
+      type: "number",
+    },
+    filterVariant: {
+      description: "The filter control rendered under the column header.",
+      type: `'text' | 'range' | 'select' | 'multi-select'`,
+    },
+    filterOptions: {
+      description: "Fixed options for the select and multi-select filter variants.",
+      type: "{ label: React.ReactNode; value: string | number }[]",
+    },
+  }}
+/>
+
+### Custom features
+
+`useAppTable` and the shared features live in `hooks/use-data-table.ts`. Edit `createTableHook` there to add features, row models, or app-wide default options. The hook also exports `createAppColumnHelper`, `useTableContext`, `useHeaderContext`, and `useCellContext` for building your own parts.

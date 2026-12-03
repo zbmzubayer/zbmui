@@ -18,7 +18,7 @@ export function Pagination({ className, ...props }: React.ComponentProps<"nav">)
     <nav
       aria-label="pagination"
       data-slot="pagination"
-      className={cn("flex items-center justify-center", className)}
+      className={cn("flex items-center justify-center text-sm", className)}
       {...props}
     />
   );
@@ -28,7 +28,7 @@ export function PaginationSummary({ className, ...props }: React.ComponentProps<
   return (
     <div
       data-slot="pagination-summary"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-muted-foreground", className)}
       {...props}
     />
   );

@@ -901,6 +901,81 @@ export const Index: Record<string, any> = {
     categories: undefined,
     meta: undefined,
   },
+  "data-table": {
+    name: "data-table",
+    description:
+      "A composable data table built on TanStack Table with sorting, filtering, pagination, and column visibility.",
+    type: "registry:ui",
+    registryDependencies: [
+      "@zbmui/badge",
+      "@zbmui/button",
+      "@zbmui/cn",
+      "@zbmui/command",
+      "@zbmui/input",
+      "@zbmui/menu",
+      "@zbmui/pagination",
+      "@zbmui/popover",
+      "@zbmui/select",
+      "@zbmui/separator",
+      "@zbmui/table",
+      "@zbmui/tooltip",
+      "@zbmui/use-data-table",
+    ],
+    files: [
+      {
+        path: "src/registry/default/ui/data-table/data-table-faceted-filter.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+      {
+        path: "src/registry/default/ui/data-table/data-table-filter-field.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+      {
+        path: "src/registry/default/ui/data-table/data-table-filter-reset.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+      {
+        path: "src/registry/default/ui/data-table/data-table-pagination.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+      {
+        path: "src/registry/default/ui/data-table/data-table-provider.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+      {
+        path: "src/registry/default/ui/data-table/data-table-sort-button.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+      {
+        path: "src/registry/default/ui/data-table/data-table-view-menu.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+      {
+        path: "src/registry/default/ui/data-table/data-table.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/ui/data-table/data-table");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
   "c-accordion-1": {
     name: "c-accordion-1",
     description: "Accordion with three items and one expanded by default.",
@@ -6006,6 +6081,43 @@ export const Index: Record<string, any> = {
       };
     }),
     categories: ["react-hook-form"],
+    meta: undefined,
+  },
+  "c-data-table-1": {
+    name: "c-data-table-1",
+    description: "",
+    type: "registry:component",
+    registryDependencies: [
+      "@zbmui/badge",
+      "@zbmui/checkbox",
+      "@zbmui/data-table",
+      "@zbmui/use-data-table",
+    ],
+    files: [
+      {
+        path: "src/registry/default/components/data-table/c-data-table-1/c-data-table-1.tsx",
+        type: "registry:component",
+        target: "",
+      },
+      {
+        path: "src/registry/default/components/data-table/c-data-table-1/columns.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import(
+        "@/registry/default/components/data-table/c-data-table-1/c-data-table-1"
+      );
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["data-table"],
     meta: undefined,
   },
   "c-sidebar-1": {
