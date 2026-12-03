@@ -3,6 +3,7 @@ import path from "node:path";
 import type { BundledLanguage } from "shiki";
 
 import { getRegistryItem } from "@/lib/registry";
+import { fixImport } from "@/lib/registry-shared";
 
 import { CodeBlock } from "@/components/code-block";
 import { CodeCollapsible } from "@/components/code-collapsible";
@@ -33,8 +34,7 @@ export async function ComponentSource({
   }
 
   if (src) {
-    const file = await fs.readFile(path.join(process.cwd(), src), "utf-8");
-    code = file;
+    code = fixImport((await fs.readFile(path.join(process.cwd(), src), "utf-8")).trim());
   }
 
   if (!code) {
