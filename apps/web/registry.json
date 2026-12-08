@@ -467,6 +467,56 @@
       "description": "Checkbox with a label."
     },
     {
+      "name": "c-calendar-2",
+      "type": "registry:component",
+      "description": "Calendar in five sizes."
+    },
+    {
+      "name": "c-calendar-3",
+      "type": "registry:component",
+      "description": "Controlled calendar with single-date selection."
+    },
+    {
+      "name": "c-calendar-4",
+      "type": "registry:component",
+      "description": "Controlled calendar with multiple-date selection."
+    },
+    {
+      "name": "c-calendar-5",
+      "type": "registry:component",
+      "description": "Controlled calendar with range selection."
+    },
+    {
+      "name": "c-calendar-6",
+      "type": "registry:component",
+      "description": "Controlled calendar in the Asia/Dhaka time zone."
+    },
+    {
+      "name": "c-calendar-7",
+      "type": "registry:component",
+      "description": "Controlled calendar showing two months."
+    },
+    {
+      "name": "c-calendar-8",
+      "type": "registry:component",
+      "description": "Controlled calendar with native month and year selection."
+    },
+    {
+      "name": "c-calendar-9",
+      "type": "registry:component",
+      "description": "Controlled calendar with custom month and year select dropdowns."
+    },
+    {
+      "name": "c-calendar-10",
+      "type": "registry:component",
+      "description": "Controlled calendar with custom month and year combobox dropdowns."
+    },
+    {
+      "name": "c-calendar-11",
+      "type": "registry:component",
+      "description": "Single and range calendars with preset buttons."
+    },
+    {
       "name": "c-checkbox-2",
       "type": "registry:component",
       "description": "Checkbox in five sizes."
