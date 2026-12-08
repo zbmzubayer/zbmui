@@ -462,11 +462,6 @@
       "description": "Calendar in single-date selection mode."
     },
     {
-      "name": "c-checkbox-1",
-      "type": "registry:component",
-      "description": "Checkbox with a label."
-    },
-    {
       "name": "c-calendar-2",
       "type": "registry:component",
       "description": "Calendar in five sizes."
@@ -515,6 +510,11 @@
       "name": "c-calendar-11",
       "type": "registry:component",
       "description": "Single and range calendars with preset buttons."
+    },
+    {
+      "name": "c-checkbox-1",
+      "type": "registry:component",
+      "description": "Checkbox with a label."
     },
     {
       "name": "c-checkbox-2",
