@@ -2033,6 +2033,256 @@ export const Index: Record<string, any> = {
     categories: ["calendar"],
     meta: undefined,
   },
+  "c-calendar-10": {
+    name: "c-calendar-10",
+    description: "Controlled calendar with custom month and year combobox dropdowns.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar", "@zbmui/combobox"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-10.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-10.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-11": {
+    name: "c-calendar-11",
+    description: "Single and range calendars with preset buttons.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-11.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-11.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-2": {
+    name: "c-calendar-2",
+    description: "Calendar in five sizes.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-2.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-2.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-3": {
+    name: "c-calendar-3",
+    description: "Controlled calendar with single-date selection.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-3.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-3.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-4": {
+    name: "c-calendar-4",
+    description: "Controlled calendar with multiple-date selection.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-4.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-4.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-5": {
+    name: "c-calendar-5",
+    description: "Controlled calendar with range selection.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-5.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-5.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-6": {
+    name: "c-calendar-6",
+    description: "Controlled calendar in the Asia/Dhaka time zone.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-6.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-6.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-7": {
+    name: "c-calendar-7",
+    description: "Controlled calendar showing two months.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-7.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-7.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-8": {
+    name: "c-calendar-8",
+    description: "Controlled calendar with native month and year selection.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-8.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-8.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-9": {
+    name: "c-calendar-9",
+    description: "Controlled calendar with custom month and year select dropdowns.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar", "@zbmui/select"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-9.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-9.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
   "c-checkbox-group-1": {
     name: "c-checkbox-group-1",
     description: "Checkbox group with a default value.",
@@ -2058,266 +2308,6 @@ export const Index: Record<string, any> = {
       };
     }),
     categories: ["checkbox-group"],
-    "c-calendar-2": {
-      name: "c-calendar-2",
-      description: "Calendar in five sizes.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-2.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-2.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-3": {
-      name: "c-calendar-3",
-      description: "Controlled calendar with single-date selection.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-3.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-3.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-4": {
-      name: "c-calendar-4",
-      description: "Controlled calendar with multiple-date selection.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-4.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-4.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-5": {
-      name: "c-calendar-5",
-      description: "Controlled calendar with range selection.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-5.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-5.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-6": {
-      name: "c-calendar-6",
-      description: "Controlled calendar in the Asia/Dhaka time zone.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-6.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-6.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-7": {
-      name: "c-calendar-7",
-      description: "Controlled calendar showing two months.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-7.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-7.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-8": {
-      name: "c-calendar-8",
-      description: "Controlled calendar with native month and year selection.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-8.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-8.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-9": {
-      name: "c-calendar-9",
-      description: "Controlled calendar with custom month and year select dropdowns.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar", "@zbmui/select"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-9.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-9.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-10": {
-      name: "c-calendar-10",
-      description: "Controlled calendar with custom month and year combobox dropdowns.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar", "@zbmui/combobox"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-10.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-10.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
-    "c-calendar-11": {
-      name: "c-calendar-11",
-      description: "Single and range calendars with preset buttons.",
-      type: "registry:component",
-      registryDependencies: ["@zbmui/calendar", "@zbmui/button"],
-      files: [
-        {
-          path: "src/registry/default/components/calendar/c-calendar-11.tsx",
-          type: "registry:component",
-          target: "",
-        },
-      ],
-      component: React.lazy(async () => {
-        const mod = await import("@/registry/default/components/calendar/c-calendar-11.tsx");
-        const exportName = Object.keys(mod).find(
-          (key) =>
-            key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
-        );
-        return {
-          default: (mod.default ??
-            (exportName ? mod[exportName] : undefined)) as React.ComponentType,
-        };
-      }),
-      categories: ["calendar"],
-      meta: undefined,
-    },
     meta: undefined,
   },
   "c-checkbox-group-2": {
