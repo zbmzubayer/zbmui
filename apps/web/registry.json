@@ -512,6 +512,21 @@
       "description": "Single and range calendars with preset buttons."
     },
     {
+      "name": "c-calendar-12",
+      "type": "registry:component",
+      "description": "Controlled calendar with start and end time inputs."
+    },
+    {
+      "name": "c-calendar-13",
+      "type": "registry:component",
+      "description": "Controlled calendar with booked dates disabled via a custom modifier."
+    },
+    {
+      "name": "c-calendar-14",
+      "type": "registry:component",
+      "description": "Range calendar with a custom cell size and per-day prices."
+    },
+    {
       "name": "c-checkbox-1",
       "type": "registry:component",
       "description": "Checkbox with a label."

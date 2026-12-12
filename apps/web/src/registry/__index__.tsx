@@ -2083,6 +2083,81 @@ export const Index: Record<string, any> = {
     categories: ["calendar"],
     meta: undefined,
   },
+  "c-calendar-12": {
+    name: "c-calendar-12",
+    description: "Controlled calendar with start and end time inputs.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar", "@zbmui/input-group", "@zbmui/label"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-12.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-12.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-13": {
+    name: "c-calendar-13",
+    description: "Controlled calendar with booked dates disabled via a custom modifier.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-13.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-13.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-calendar-14": {
+    name: "c-calendar-14",
+    description: "Range calendar with a custom cell size and per-day prices.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/calendar", "@zbmui/cn"],
+    files: [
+      {
+        path: "src/registry/default/components/calendar/c-calendar-14.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/calendar/c-calendar-14.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["calendar"],
+    meta: undefined,
+  },
   "c-calendar-2": {
     name: "c-calendar-2",
     description: "Calendar in five sizes.",

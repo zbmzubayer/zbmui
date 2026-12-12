@@ -7,16 +7,16 @@ import { IconChevronLeft, IconChevronRight, IconSelector } from "@tabler/icons-r
 
 import { cn } from "@/lib/cn";
 
-const calendarButtonVariants = cva(
-  "relative flex size-(--cell-size) items-center justify-center rounded-lg text-foreground text-sm not-in-data-selected:hover:bg-accent disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+export const calendarButtonVariants = cva(
+  "relative flex size-(--cell-size) items-center justify-center rounded-lg text-foreground not-in-data-selected:hover:bg-accent disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       size: {
-        xs: "rounded-md text-xs",
-        sm: "rounded-md text-[0.8125rem]",
+        xs: "rounded-md [&_svg:not([class*='size-'])]:size-3",
+        sm: "rounded-md [&_svg:not([class*='size-'])]:size-3.5",
         default: "",
         lg: "",
-        xl: "text-base [&_svg:not([class*='size-'])]:size-4.5",
+        xl: "[&_svg:not([class*='size-'])]:size-4.5",
       },
     },
     defaultVariants: {
@@ -70,13 +70,22 @@ export function Calendar({
         className
       )}
       classNames={{
-        button_next: cn(calendarButtonVariants({ size }), button_next),
-        button_previous: cn(calendarButtonVariants({ size }), button_previous),
+        button_next: cn(
+          calendarButtonVariants({ size }),
+          "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+          button_next
+        ),
+        button_previous: cn(
+          calendarButtonVariants({ size }),
+          "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+          button_previous
+        ),
         caption_label: cn("flex h-full items-center gap-2 font-medium", caption_label),
         day: cn("size-(--cell-size) py-px text-center", day),
         day_button: cn(
           calendarButtonVariants({ size }),
-          "in-data-disabled:pointer-events-none in-[.range-middle]:rounded-none in-[.range-end:not(.range-start)]:rounded-s-none in-[.range-start:not(.range-end)]:rounded-e-none in-[.range-middle]:in-data-selected:bg-accent in-data-selected:bg-primary in-[.range-middle]:in-data-selected:text-foreground in-data-disabled:text-muted-foreground/90 in-data-outside:text-muted-foreground/80 in-data-selected:in-data-outside:text-primary-foreground in-data-selected:text-primary-foreground in-data-disabled:line-through outline-none in-[[data-selected]:not(.range-middle)]:transition-[border-radius,box-shadow] focus-visible:z-1 focus-visible:ring-3 focus-visible:ring-ring/50"
+          "in-data-disabled:pointer-events-none in-[.range-middle]:rounded-none in-[.range-end:not(.range-start)]:rounded-s-none in-[.range-start:not(.range-end)]:rounded-e-none in-[.range-middle]:in-data-selected:bg-accent in-data-selected:bg-primary in-[.range-middle]:in-data-selected:text-foreground in-data-disabled:text-muted-foreground/90 in-data-outside:text-muted-foreground/80 in-data-selected:in-data-outside:text-primary-foreground in-data-selected:text-primary-foreground in-data-disabled:line-through outline-none in-[[data-selected]:not(.range-middle)]:transition-[border-radius,box-shadow] focus-visible:z-1 focus-visible:ring-3 focus-visible:ring-ring/50",
+          day_button
         ),
         dropdown: cn("absolute inset-0 bg-popover opacity-0", dropdown),
         dropdown_root: cn(
@@ -103,7 +112,7 @@ export function Calendar({
         range_middle: cn("range-middle", range_middle),
         range_start: cn("range-start", range_start),
         today: cn(
-          "*:after:pointer-events-none *:after:absolute *:after:start-1/2 *:after:bottom-1 *:after:z-1 *:after:size-[3px] *:after:-translate-x-1/2 *:after:rounded-full *:after:bg-primary [&[data-disabled]>*]:after:bg-foreground/30 [&[data-selected]:not(.range-middle)>*]:after:bg-background",
+          "*:after:pointer-events-none *:after:absolute *:after:start-1/2 *:after:bottom-1 *:after:z-1 *:after:size-0.75 *:after:-translate-x-1/2 *:after:rounded-full *:after:bg-primary [&[data-disabled]>*]:after:bg-foreground/30 [&[data-selected]:not(.range-middle)>*]:after:bg-background",
           today
         ),
         week_number: cn(
@@ -119,7 +128,7 @@ export function Calendar({
         ...classNames,
       }}
       components={{
-        Chevron: ({ className, orientation = "left", disabled, ...rest }: ChevronProps) => {
+        Chevron: ({ className, orientation = "left", disabled: _, ...rest }: ChevronProps) => {
           if (orientation === "left") {
             return (
               <IconChevronLeft
@@ -127,8 +136,7 @@ export function Calendar({
                 {...rest}
                 className={cn(
                   className,
-                  (props.navLayout !== "around" || props.dir !== "rtl") && "rtl:rotate-180",
-                  disabled && "opacity-50"
+                  (props.navLayout !== "around" || props.dir !== "rtl") && "rtl:rotate-180"
                 )}
               />
             );
@@ -141,20 +149,13 @@ export function Calendar({
                 {...rest}
                 className={cn(
                   className,
-                  (props.navLayout !== "around" || props.dir !== "rtl") && "rtl:rotate-180",
-                  disabled && "opacity-50"
+                  (props.navLayout !== "around" || props.dir !== "rtl") && "rtl:rotate-180"
                 )}
               />
             );
           }
 
-          return (
-            <IconSelector
-              aria-hidden="true"
-              {...rest}
-              className={cn(className, disabled && "opacity-50")}
-            />
-          );
+          return <IconSelector aria-hidden="true" {...rest} className={className} />;
         },
         ...userComponents,
       }}
