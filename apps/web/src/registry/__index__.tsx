@@ -844,6 +844,25 @@ export const Index: Record<string, any> = {
     categories: undefined,
     meta: undefined,
   },
+  toast: {
+    name: "toast",
+    description: "Displays a temporary notification message to the user.",
+    type: "registry:ui",
+    registryDependencies: ["@zbmui/button", "@zbmui/cn"],
+    files: [{ path: "src/registry/default/ui/toast.tsx", type: "registry:ui", target: "" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/ui/toast.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
   "toggle-group": {
     name: "toggle-group",
     description: "A set of two-state buttons that can be toggled on or off.",
@@ -6234,6 +6253,261 @@ export const Index: Record<string, any> = {
       };
     }),
     categories: ["textarea"],
+    meta: undefined,
+  },
+  "c-toast-1": {
+    name: "c-toast-1",
+    description: "A default toast triggered with the toast manager.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-1.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-1.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-10": {
+    name: "c-toast-10",
+    description: "Copied confirmation toast anchored to a button.",
+    type: "registry:component",
+    registryDependencies: [
+      "@zbmui/button",
+      "@zbmui/toast",
+      "@zbmui/tooltip",
+      "@zbmui/use-copy-to-clipboard",
+    ],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-10.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-10.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-2": {
+    name: "c-toast-2",
+    description: "Toasts with info, success, error, and warning types.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-2.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-2.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-3": {
+    name: "c-toast-3",
+    description: "Loading toast with a spinning loader icon.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-3.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-3.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-4": {
+    name: "c-toast-4",
+    description: "Promise toast that updates from loading to success or error.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-4.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-4.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-5": {
+    name: "c-toast-5",
+    description: "Toast with an undo action button.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-5.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-5.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-6": {
+    name: "c-toast-6",
+    description: "Toast with a close button.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-6.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-6.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-7": {
+    name: "c-toast-7",
+    description: "Toasts with rich colors for each type.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-7.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-7.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-8": {
+    name: "c-toast-8",
+    description: "Stacked toasts with varying heights.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-8.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-8.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
+    meta: undefined,
+  },
+  "c-toast-9": {
+    name: "c-toast-9",
+    description: "Repeated toasts deduplicated with a fixed id.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/toast"],
+    files: [
+      {
+        path: "src/registry/default/components/toast/c-toast-9.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/toast/c-toast-9.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["toast"],
     meta: undefined,
   },
   "c-tooltip-1": {

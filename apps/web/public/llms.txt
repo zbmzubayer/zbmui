@@ -47,4 +47,5 @@
 - [Switch](https://ui.zubayer.dev/docs/components/switch.md)
 - [Tabs](https://ui.zubayer.dev/docs/components/tabs.md)
 - [Textarea](https://ui.zubayer.dev/docs/components/textarea.md)
+- [Toast](https://ui.zubayer.dev/docs/components/toast.md)
 - [Tooltip](https://ui.zubayer.dev/docs/components/tooltip.md)

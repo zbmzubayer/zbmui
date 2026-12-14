@@ -18,6 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 import { siteConfig } from "@/config/site-config";
+import { AnchoredToastProvider, ToastProvider } from "@/registry/default/ui/toast";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -61,10 +62,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         <NextThemeProvider>
-          <div className="isolate">
-            <SiteHeader />
-            {children}
-          </div>
+          <ToastProvider position="top-center">
+            <AnchoredToastProvider>
+              <div className="isolate">
+                <SiteHeader />
+                {children}
+              </div>
+            </AnchoredToastProvider>
+          </ToastProvider>
         </NextThemeProvider>
       </body>
     </html>

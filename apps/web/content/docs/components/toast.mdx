@@ -1,0 +1,330 @@
+---
+title: Toast
+description: A toast notification for displaying temporary messages.
+links:
+  doc: https://base-ui.com/react/components/toast
+  anatomy: https://base-ui.com/react/components/toast#anatomy
+  api: https://base-ui.com/react/components/toast#api-reference
+---
+
+<ComponentPreview name="c-toast-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx @zbmui/cli@latest add toast
+```
+
+</TabsPanel>
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react @tabler/icons-react
+```
+
+This component also depends on the Button component (`buttonVariants`), so install Button first with `npx @zbmui/cli@latest add button` (or copy `button.tsx` into your project).
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="toast" title="components/ui/toast.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+Wrap your application with `ToastProvider`, then trigger toasts with the exported `toastManager` from anywhere in your app.
+
+```tsx title="app/layout.tsx"
+import { AnchoredToastProvider, ToastProvider } from "@/components/ui/toast";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <ToastProvider>
+      <AnchoredToastProvider>{children}</AnchoredToastProvider>
+    </ToastProvider>
+  );
+}
+```
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { toastManager } from "@/components/ui/toast";
+
+export function EventCreatedToast() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() => {
+        toastManager.add({
+          title: "Event has been created",
+          description: "Monday, January 3rd at 6:00pm",
+        });
+      }}>
+      Default Toast
+    </Button>
+  );
+}
+```
+
+Set the viewport position with the `position` prop on `ToastProvider`. It defaults to `"bottom-right"` and also accepts `"top-left"`, `"top-center"`, `"top-right"`, `"bottom-left"`, and `"bottom-center"`.
+
+### Anchored toasts
+
+Use `AnchoredToastProvider` together with `anchoredToastManager` to show a toast anchored to an element instead of the viewport. Pass the anchor element through `positionerProps.anchor` when adding the toast. Set `tooltipStyle: true` to render it in a compact, tooltip-like style.
+
+```tsx
+import { anchoredToastManager } from "@/components/ui/toast";
+
+anchoredToastManager.add({
+  title: "Event has been created",
+  positionerProps: { anchor: anchorRef.current },
+});
+```
+
+### Position customization
+
+For viewport (stacked) toasts, set the `position` prop on `ToastProvider` to `"top-left"`, `"top-center"`, `"top-right"`, `"bottom-left"`, `"bottom-center"`, or `"bottom-right"`. It defaults to `"bottom-right"`.
+
+```tsx
+<ToastProvider position="top-center">{children}</ToastProvider>
+```
+
+For anchored toasts, customize the placement through `positionerProps` when adding the toast:
+
+```tsx
+anchoredToastManager.add({
+  title: "Copied!",
+  tooltipStyle: true,
+  positionerProps: {
+    anchor: buttonRef.current,
+    side: "bottom",
+    align: "center",
+    sideOffset: 8,
+  },
+});
+```
+
+- `side` — which side of the anchor element to place the toast on: `"top"` (default), `"bottom"`, `"left"`, or `"right"`. May automatically change to avoid collisions.
+- `align` — how the toast is aligned along that side: `"start"`, `"center"` (default), or `"end"`.
+- `sideOffset` — distance in pixels between the anchor and the toast. Defaults to `4`.
+- `alignOffset` — additional offset along the alignment axis in pixels. Defaults to `0`.
+- `collisionPadding` — additional space to keep from the edge of the collision boundary. Defaults to `5`.
+
+## Examples
+
+### Types
+
+Pass a `type` when adding a toast to show a status icon. Supported types are `"info"`, `"success"`, `"warning"`, `"error"`, and `"loading"`.
+
+<ComponentPreview name="c-toast-2" />
+
+### Loading
+
+Pass `type: "loading"` to show a spinning loader while work is in progress.
+
+<ComponentPreview name="c-toast-3" />
+
+### Promise
+
+Use `toastManager.promise()` to show a loading toast that updates to a success or error toast when a promise settles. The `loading` option accepts a string or toast options, while `success` and `error` additionally accept a function of the settled value.
+
+<ComponentPreview name="c-toast-4" />
+
+### With action
+
+Pass `actionProps` when adding a toast to render an action button on it. Capture the id returned by `toastManager.add()` to close the toast from the action, for example with `toastManager.close(id)`, and use a long `timeout` to keep the action available.
+
+<ComponentPreview name="c-toast-5" />
+
+### With close button
+
+Pass `showCloseButton: true` when adding a toast to show a close button on it. This only applies to viewport (stacked) toasts, not anchored toasts.
+
+<ComponentPreview name="c-toast-6" />
+
+### Rich colors
+
+Add `richColors: true` to tint the toast with the color of its `type`. This only applies to viewport (stacked) toasts, not anchored toasts.
+
+<ComponentPreview name="c-toast-7" />
+
+### Varying heights
+
+Add multiple toasts with descriptions of different lengths to see them stack with varying heights. The stack expands when you hover or focus the viewport.
+
+<ComponentPreview name="c-toast-8" />
+
+### Deduplicated toast
+
+Pass a fixed `id` when adding a toast to deduplicate it. Adding a toast with an existing `id` updates that toast in place instead of stacking a new one, and refreshes its auto-dismiss timer. Each update replays a short pulse animation (a shake for errors), which is disabled when the user prefers reduced motion.
+
+<ComponentPreview name="c-toast-9" />
+
+### Anchored toast
+
+Pass an element as `positionerProps.anchor` with `anchoredToastManager` to show the toast next to that element instead of in the viewport. The demo shows a “Copied!” confirmation anchored to the copy button, and the button returns to its idle state after the toast's timeout.
+
+<ComponentPreview name="c-toast-10" />
+
+## API Reference
+
+### ToastProvider props
+
+<ApiReferenceAccordion
+  type={{
+    position: {
+      description: "The position of the toast viewport.",
+      type: "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      default: `'bottom-right'`,
+    },
+    timeout: {
+      description:
+        "The default amount of time in milliseconds before a toast is auto dismissed. A value of `0` prevents auto dismissal.",
+      type: "number",
+      default: `5000`,
+    },
+    limit: {
+      description:
+        "The maximum number of toasts that can be displayed at once. When the limit is exceeded, the oldest toasts are marked as limited instead of removed.",
+      type: "number",
+      default: `3`,
+    },
+    portalProps: {
+      description: "Props to pass to the portal.",
+      type: "React.ComponentProps<typeof Toast.Portal>",
+    },
+    toastManager: {
+      description:
+        "A global manager for toasts to use outside of a React component. Defaults to the exported `toastManager`.",
+      type: "ToastManager",
+    },
+  }}
+/>
+
+### AnchoredToastProvider props
+
+<ApiReferenceAccordion
+  type={{
+    timeout: {
+      description:
+        "The default amount of time in milliseconds before a toast is auto dismissed. A value of `0` prevents auto dismissal.",
+      type: "number",
+      default: `5000`,
+    },
+    limit: {
+      description:
+        "The maximum number of toasts that can be displayed at once. When the limit is exceeded, the oldest toasts are marked as limited instead of removed.",
+      type: "number",
+      default: `3`,
+    },
+    portalProps: {
+      description: "Props to pass to the portal.",
+      type: "React.ComponentProps<typeof Toast.Portal>",
+    },
+    toastManager: {
+      description:
+        "A global manager for toasts to use outside of a React component. Defaults to the exported `anchoredToastManager`.",
+      type: "ToastManager",
+    },
+  }}
+/>
+
+### toastManager.add options
+
+<ApiReferenceAccordion
+  type={{
+    id: {
+      description:
+        "The unique identifier for the toast. Adding a toast with an existing ID updates it in place and refreshes its auto-dismiss timer.",
+      type: "string",
+    },
+    title: {
+      description: "The title of the toast.",
+      type: "ReactNode",
+    },
+    description: {
+      description: "The description of the toast, shown below the title.",
+      type: "ReactNode",
+    },
+    type: {
+      description: "The type of the toast. Determines the icon that is shown.",
+      type: "'info' | 'success' | 'warning' | 'error' | 'loading'",
+    },
+    timeout: {
+      description:
+        "The amount of time in milliseconds before the toast is auto dismissed. A value of `0` prevents auto dismissal.",
+      type: "number",
+      default: `5000`,
+    },
+    priority: {
+      description: "The priority of the toast. High-priority toasts are announced urgently.",
+      type: "'low' | 'high'",
+      default: `'low'`,
+    },
+    showCloseButton: {
+      description: "Whether to show a close button on the viewport (stacked) toast.",
+      type: "boolean",
+      default: `false`,
+    },
+    richColors: {
+      description: "Whether to tint the viewport (stacked) toast with the color of its type.",
+      type: "boolean",
+      default: `false`,
+    },
+    tooltipStyle: {
+      description: "Whether to render the anchored toast in a compact, tooltip-like style.",
+      type: "boolean",
+      default: `false`,
+    },
+    positionerProps: {
+      description:
+        "Props forwarded to the positioner element for anchored toasts, including the `anchor` element to position against.",
+      type: "ToastManagerPositionerProps",
+    },
+    actionProps: {
+      description: "Props for the action button rendered on the toast.",
+      type: "ComponentPropsWithoutRef<'button'>",
+    },
+    onClose: {
+      description: "Callback function to be called when the toast is closed.",
+      type: "() => void",
+    },
+    onRemove: {
+      description:
+        "Callback function to be called when the toast is removed from the list after any animations are complete when closed.",
+      type: "() => void",
+    },
+    data: {
+      description: "Custom data attached to the toast.",
+      type: "Data",
+    },
+  }}
+/>
+
+### toastManager methods
+
+Both managers (`toastManager` and `anchoredToastManager`) expose the same methods:
+
+- `add(options)` — add a toast and return its ID.
+- `update(id, options)` — update an existing toast in place.
+- `close(id?)` — close a toast by ID, or all toasts when no ID is passed.
+- `promise(promise, options)` — show a loading toast that updates when the promise settles.
+
+The component also exports the `ToastType` and `ToastPosition` types, the `toastManager` and `anchoredToastManager` instances, and `ToastPrimitive` (the underlying Base UI toast parts) for custom renderers.

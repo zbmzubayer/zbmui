@@ -222,6 +222,11 @@
       "description": "Displays a form textarea or a component that looks like a textarea."
     },
     {
+      "name": "toast",
+      "type": "registry:ui",
+      "description": "Displays a temporary notification message to the user."
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "description": "A two-state button that can be either on or off."
@@ -1305,6 +1310,56 @@
       "name": "c-textarea-6",
       "type": "registry:component",
       "description": "Textarea integrated with Field components."
+    },
+    {
+      "name": "c-toast-1",
+      "type": "registry:component",
+      "description": "A default toast triggered with the toast manager."
+    },
+    {
+      "name": "c-toast-2",
+      "type": "registry:component",
+      "description": "Toasts with info, success, error, and warning types."
+    },
+    {
+      "name": "c-toast-3",
+      "type": "registry:component",
+      "description": "Loading toast with a spinning loader icon."
+    },
+    {
+      "name": "c-toast-4",
+      "type": "registry:component",
+      "description": "Promise toast that updates from loading to success or error."
+    },
+    {
+      "name": "c-toast-5",
+      "type": "registry:component",
+      "description": "Toast with an undo action button."
+    },
+    {
+      "name": "c-toast-6",
+      "type": "registry:component",
+      "description": "Toast with a close button."
+    },
+    {
+      "name": "c-toast-7",
+      "type": "registry:component",
+      "description": "Toasts with rich colors for each type."
+    },
+    {
+      "name": "c-toast-8",
+      "type": "registry:component",
+      "description": "Stacked toasts with varying heights."
+    },
+    {
+      "name": "c-toast-9",
+      "type": "registry:component",
+      "description": "Repeated toasts deduplicated with a fixed id."
+    },
+    {
+      "name": "c-toast-10",
+      "type": "registry:component",
+      "description": "Copied confirmation toast anchored to a button."
     },
     {
       "name": "c-tooltip-1",

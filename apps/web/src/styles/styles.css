@@ -69,6 +69,70 @@
       background-position: -200% 0;
     }
   }
+
+  /* Toast */
+  --animate-toast-success-even: toast-success-even 0.28s ease;
+  --animate-toast-success-odd: toast-success-odd 0.28s ease;
+  --animate-toast-error-even: toast-error-even 0.28s ease;
+  --animate-toast-error-odd: toast-error-odd 0.28s ease;
+
+  @keyframes toast-success-even {
+    0%,
+    100% {
+      scale: 1;
+    }
+    50% {
+      scale: 1.04;
+    }
+  }
+
+  @keyframes toast-success-odd {
+    0%,
+    100% {
+      scale: 1;
+    }
+    50% {
+      scale: 1.04;
+    }
+  }
+
+  @keyframes toast-error-even {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    20% {
+      translate: -3px 0;
+    }
+    40% {
+      translate: 3px 0;
+    }
+    60% {
+      translate: -2px 0;
+    }
+    80% {
+      translate: 2px 0;
+    }
+  }
+
+  @keyframes toast-error-odd {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    20% {
+      translate: -3px 0;
+    }
+    40% {
+      translate: 3px 0;
+    }
+    60% {
+      translate: -2px 0;
+    }
+    80% {
+      translate: 2px 0;
+    }
+  }
 }
 
 :root {
