@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         <NextThemeProvider>
-          <ToastProvider position="top-center">
+          <ToastProvider>
             <AnchoredToastProvider>
               <div className="isolate">
                 <SiteHeader />
