@@ -33,9 +33,9 @@ export function SelectTrigger({
         "inline-flex h-8 w-full select-none items-center justify-between gap-2 rounded-lg border border-input px-2.5 text-left text-sm shadow-xs outline-none transition-[color,shadow] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-60 dark:bg-input/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [[data-disabled],:focus-visible,[aria-invalid],[data-pressed]]:shadow-none",
         "aria-invalid:border-danger aria-invalid:ring-danger/30 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         size === "xs" &&
-          "h-6 gap-1.5 rounded px-2 text-xs focus-visible:ring-2 [&_svg:not([class*='size-'])]:size-3.5",
+          "h-6 gap-1.5 rounded-sm px-2 text-xs focus-visible:ring-2 [&_svg:not([class*='size-'])]:size-3.5",
         size === "sm" &&
-          "h-7 gap-1.5 rounded-sm px-2 text-[0.8125rem] focus-visible:ring-2 [&_svg:not([class*='size-'])]:size-3.5",
+          "h-7 gap-1.5 rounded-md px-2 text-[0.8125rem] focus-visible:ring-2 [&_svg:not([class*='size-'])]:size-3.5",
         size === "lg" && "h-9",
         size === "xl" && "h-10 px-3 text-base [&_svg:not([class*='size-'])]:size-4.5",
         className
