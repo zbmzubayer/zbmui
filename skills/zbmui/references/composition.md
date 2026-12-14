@@ -64,6 +64,11 @@ Read the installed local source before using advanced render behavior because lo
 | Loading placeholder                            | `skeleton`                 | Empty boxes with arbitrary styling          |
 | Loading indicator                              | `spinner`                  | Text-only state without accessible context  |
 | Filter or adjust a numeric value               | `slider` or `number-field` | Free text when range semantics matter       |
+| Static tabular data                            | `table`                    | Div grids that lose table semantics         |
+| Sortable, filterable, paginated data           | `data-table`               | Hand-wiring TanStack Table on `table`       |
+| Move between pages of content                  | `pagination`               | Unlabelled prev/next buttons                |
+| Temporary, non-blocking feedback               | `toast`                    | Toast for essential or persistent content   |
+| Group related form controls under a legend     | `fieldset`                 | Layout-only wrappers with no group name     |
 
 Load `references/components/<registry-name>.md` for the exact compound anatomy of each selected primitive.
 
