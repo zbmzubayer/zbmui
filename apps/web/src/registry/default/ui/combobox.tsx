@@ -12,8 +12,8 @@ const ComboboxContext = createContext<{ chipsRef: React.RefObject<HTMLDivElement
   chipsRef: null,
 });
 
-export function Combobox<Value, Multiple extends boolean | undefined = false>(
-  props: ComboboxPrimitive.Root.Props<Value, Multiple>
+export function Combobox<Value, Multiple extends boolean | undefined = false, Item = Value>(
+  props: ComboboxPrimitive.Root.Props<Value, Multiple, Item>
 ) {
   const chipsRef = useRef<HTMLDivElement | null>(null);
 
@@ -445,6 +445,8 @@ export function ComboboxStatus({
 export const ComboboxCollection = ComboboxPrimitive.Collection;
 
 export const useComboboxFilter = ComboboxPrimitive.useFilter;
+
+export const createComboboxItems = ComboboxPrimitive.createItems;
 
 export function groupComboboxItems<T extends { group: string }>(
   tags: T[]

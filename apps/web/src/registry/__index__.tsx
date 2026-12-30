@@ -2866,6 +2866,31 @@ export const Index: Record<string, any> = {
     categories: ["combobox"],
     meta: undefined,
   },
+  "c-combobox-13": {
+    name: "c-combobox-13",
+    description: "Combobox that selects item IDs using createComboboxItems.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/combobox"],
+    files: [
+      {
+        path: "src/registry/default/components/combobox/c-combobox-13.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/combobox/c-combobox-13.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["combobox"],
+    meta: undefined,
+  },
   "c-combobox-2": {
     name: "c-combobox-2",
     description: "Combobox sizes from xs to xl.",

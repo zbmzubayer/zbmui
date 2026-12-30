@@ -76,6 +76,11 @@ export const REGIONS = [
   { label: "Asia East", value: "asia-east" },
 ] as const;
 
+const REGION_VALUES = REGIONS.map((region) => region.value);
+const REGION_LABELS = Object.fromEntries(
+  REGIONS.map((region) => [region.value, region.label])
+) as Record<(typeof REGION_VALUES)[number], string>;
+
 const IMAGES = ["nginx:1.29-alpine", "node:22-slim", "postgres:18", "redis:8.2.2-alpine"].map(
   (name) => ({
     url: `docker.io/library/${name}`,
@@ -342,20 +347,18 @@ export function FullFormDemo() {
           <Field name={name} invalid={invalid} touched={isTouched} dirty={isDirty}>
             <FieldLabel>Region</FieldLabel>
             <Combobox
-              items={REGIONS}
-              itemToStringLabel={(itemValue) =>
-                REGIONS.find((r) => r.value === itemValue)?.label || ""
-              }
+              items={REGION_VALUES}
+              itemToStringLabel={(region) => REGION_LABELS[region]}
               value={value}
               onValueChange={onChange}
             >
-              <ComboboxInput placeholder="e.g. us-west-1" ref={ref} onBlur={onBlur} />
+              <ComboboxInput placeholder="e.g. US East" ref={ref} onBlur={onBlur} />
               <ComboboxPopup>
                 <ComboboxEmpty>No regions found.</ComboboxEmpty>
                 <ComboboxList>
-                  {(region: (typeof REGIONS)[number]) => (
-                    <ComboboxItem key={region.value} value={region.value}>
-                      {region.label}
+                  {(region: (typeof REGION_VALUES)[number]) => (
+                    <ComboboxItem key={region} value={region}>
+                      {REGION_LABELS[region]}
                     </ComboboxItem>
                   )}
                 </ComboboxList>

@@ -627,6 +627,11 @@
       "description": "Combobox with its input rendered inside the popup."
     },
     {
+      "name": "c-combobox-13",
+      "type": "registry:component",
+      "description": "Combobox that selects item IDs using createComboboxItems."
+    },
+    {
       "name": "c-combobox-2",
       "type": "registry:component",
       "description": "Combobox sizes from xs to xl."

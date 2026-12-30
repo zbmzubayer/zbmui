@@ -175,3 +175,22 @@ const items = [
 ### Input inside popup
 
 <ComponentPreview name="c-combobox-12" />
+
+### Value selection with IDs
+
+Use `createComboboxItems` with `getValue` and `getLabel` when you store IDs rather than item objects. `value` and `onValueChange` receive the ID, while the label is used for display and filtering.
+
+<ComponentPreview name="c-combobox-13" />
+
+With static data, create the collection at module scope. When the data is loaded or replaced at runtime, memoize the collection on it so that it is rebuilt only when the data changes:
+
+```tsx title="Creating a collection from dynamic data"
+const items = React.useMemo(
+  () =>
+    createComboboxItems(users, {
+      getValue: (user) => user.id,
+      getLabel: (user) => user.name,
+    }),
+  [users]
+);
+```
