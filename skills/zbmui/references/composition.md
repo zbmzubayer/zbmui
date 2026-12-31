@@ -69,6 +69,7 @@ Read the installed local source before using advanced render behavior because lo
 | Move between pages of content                  | `pagination`               | Unlabelled prev/next buttons                |
 | Temporary, non-blocking feedback               | `toast`                    | Toast for essential or persistent content   |
 | Group related form controls under a legend     | `fieldset`                 | Layout-only wrappers with no group name     |
+| Group related content in a bordered panel      | `card`                     | Ad-hoc bordered `div` stacks                |
 
 Load `references/components/<registry-name>.md` for the exact compound anatomy of each selected primitive.
 

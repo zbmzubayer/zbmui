@@ -1,0 +1,135 @@
+---
+title: Card
+description: A card for grouping related content.
+---
+
+<ComponentPreview name="c-card-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx @zbmui/cli@latest add card
+```
+
+</TabsPanel>
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="card" title="components/ui/card.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+</TabsPanel>
+
+</CodeTabs>
+
+## Anatomy
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle />
+    <CardDescription />
+    <CardAction />
+  </CardHeader>
+  <CardContent />
+  <CardFooter />
+</Card>
+```
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+```
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Card title</CardTitle>
+    <CardDescription>Card description goes here.</CardDescription>
+    <CardAction>
+      <Button size="sm" variant="outline">
+        Edit
+      </Button>
+    </CardAction>
+  </CardHeader>
+  <CardContent>Card content goes here.</CardContent>
+  <CardFooter>
+    <Button>Save</Button>
+  </CardFooter>
+</Card>
+```
+
+## Examples
+
+### With an image
+
+Place an image directly inside `Card` to have it span the full width and follow the rounded corners.
+
+<ComponentPreview name="c-card-2" />
+
+### Custom spacing
+
+Set the `--card-spacing` variable on `Card` to change the padding of its header, content, and footer. The default is `--spacing(6)`.
+
+```tsx
+<Card className="[--card-spacing:--spacing(4)]">...</Card>
+```
+
+<ComponentPreview name="c-card-3" />
+
+### Dividers
+
+Add `border-b` to `CardHeader` or `border-t` to `CardFooter` to draw a divider. The sections on both sides of it keep their full padding.
+
+```tsx
+<Card>
+  <CardHeader className="border-b">
+    <CardTitle>Card title</CardTitle>
+  </CardHeader>
+  <CardContent>Card content goes here.</CardContent>
+  <CardFooter className="border-t">
+    <Button>Save</Button>
+  </CardFooter>
+</Card>
+```
+
+## API Reference
+
+Every part accepts the props of a `<div>` element, including `className`, and renders a `div` with the matching `data-slot` attribute.
+
+| Part              | Description                                                            |
+| ----------------- | ---------------------------------------------------------------------- |
+| `Card`            | Bordered container that stacks its sections and sets `--card-spacing`. |
+| `CardHeader`      | Holds the title, description, and action.                              |
+| `CardTitle`       | Title text.                                                            |
+| `CardDescription` | Muted supporting text.                                                 |
+| `CardAction`      | Pins an element, such as a button, to the top-right of the header.     |
+| `CardContent`     | Main content. Grows to fill the available height.                      |
+| `CardFooter`      | Row for actions at the bottom.                                         |
+
+Without a divider, the padding between adjacent sections is collapsed so it isn't doubled.
+
+The parts render plain `div` elements rather than semantic elements, so nest a heading or other semantic element inside `CardTitle` when the card content needs one.

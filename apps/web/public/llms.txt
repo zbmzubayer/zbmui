@@ -20,6 +20,7 @@
 - [Button](https://ui.zubayer.dev/docs/components/button.md)
 - [Button Group](https://ui.zubayer.dev/docs/components/button-group.md)
 - [Calendar](https://ui.zubayer.dev/docs/components/calendar.md)
+- [Card](https://ui.zubayer.dev/docs/components/card.md)
 - [Checkbox](https://ui.zubayer.dev/docs/components/checkbox.md)
 - [Checkbox Group](https://ui.zubayer.dev/docs/components/checkbox-group.md)
 - [Collapsible](https://ui.zubayer.dev/docs/components/collapsible.md)

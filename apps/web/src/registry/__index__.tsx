@@ -181,6 +181,25 @@ export const Index: Record<string, any> = {
     categories: undefined,
     meta: undefined,
   },
+  card: {
+    name: "card",
+    description: "Displays a card for grouping related content.",
+    type: "registry:ui",
+    registryDependencies: ["@zbmui/cn"],
+    files: [{ path: "src/registry/default/ui/card.tsx", type: "registry:ui", target: "" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/ui/card.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: undefined,
+    meta: undefined,
+  },
   "checkbox-group": {
     name: "checkbox-group",
     description: "A group of checkboxes with shared state and labeling.",
@@ -2375,6 +2394,87 @@ export const Index: Record<string, any> = {
       };
     }),
     categories: ["calendar"],
+    meta: undefined,
+  },
+  "c-card-1": {
+    name: "c-card-1",
+    description: "Login form in a card with a sign-up action.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/button", "@zbmui/card", "@zbmui/input", "@zbmui/label"],
+    files: [
+      {
+        path: "src/registry/default/components/card/c-card-1.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/card/c-card-1.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["card"],
+    meta: undefined,
+  },
+  "c-card-2": {
+    name: "c-card-2",
+    description: "Product card with a cover image, badge, and add-to-cart button.",
+    type: "registry:component",
+    registryDependencies: ["@zbmui/badge", "@zbmui/button", "@zbmui/card"],
+    files: [
+      {
+        path: "src/registry/default/components/card/c-card-2.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/card/c-card-2.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["card"],
+    meta: undefined,
+  },
+  "c-card-3": {
+    name: "c-card-3",
+    description: "Login card with a toggle for spacing of 4, 5, 6, and 8.",
+    type: "registry:component",
+    registryDependencies: [
+      "@zbmui/button",
+      "@zbmui/card",
+      "@zbmui/input",
+      "@zbmui/label",
+      "@zbmui/toggle-group",
+    ],
+    files: [
+      {
+        path: "src/registry/default/components/card/c-card-3.tsx",
+        type: "registry:component",
+        target: "",
+      },
+    ],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/components/card/c-card-3.tsx");
+      const exportName = Object.keys(mod).find(
+        (key) =>
+          key !== "default" && (typeof mod[key] === "function" || typeof mod[key] === "object")
+      );
+      return {
+        default: (mod.default ?? (exportName ? mod[exportName] : undefined)) as React.ComponentType,
+      };
+    }),
+    categories: ["card"],
     meta: undefined,
   },
   "c-checkbox-group-1": {

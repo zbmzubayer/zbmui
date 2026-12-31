@@ -42,6 +42,11 @@
       "description": "Groups related buttons together with shared borders."
     },
     {
+      "name": "card",
+      "type": "registry:ui",
+      "description": "Displays a card for grouping related content."
+    },
+    {
       "name": "calendar",
       "type": "registry:ui",
       "description": "A date field component for entering and editing dates."
@@ -530,6 +535,21 @@
       "name": "c-calendar-14",
       "type": "registry:component",
       "description": "Range calendar with a custom cell size and per-day prices."
+    },
+    {
+      "name": "c-card-1",
+      "type": "registry:component",
+      "description": "Login form in a card with a sign-up action."
+    },
+    {
+      "name": "c-card-2",
+      "type": "registry:component",
+      "description": "Product card with a cover image, badge, and add-to-cart button."
+    },
+    {
+      "name": "c-card-3",
+      "type": "registry:component",
+      "description": "Login card with a toggle for spacing of 4, 5, 6, and 8."
     },
     {
       "name": "c-checkbox-1",
